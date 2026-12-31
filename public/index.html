@@ -19,6 +19,7 @@
   .js .logo { clip-path: inset(0 100% 0 0); opacity: 1; }
   .js .logo.is-on { clip-path: inset(0 0 0 0); transition: clip-path 0.55s cubic-bezier(.65,0,.35,1); }
   .js .logo.is-off { clip-path: inset(0 0 0 100%); transition: clip-path 0.4s cubic-bezier(.65,0,.35,1); }
+  /* Con movimiento reducido en el sistema: los logos cambian por corte, sin barrido */
   @media (prefers-reduced-motion: reduce) {
     .js .logo, .js .logo.is-on, .js .logo.is-off { transition: none !important; }
   }
@@ -57,12 +58,6 @@
 (function () {
   document.documentElement.classList.add('js');
   var logos = Array.prototype.slice.call(document.querySelectorAll('.logo'));
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (reduce) {
-    logos[logos.length - 1].classList.add('is-on');
-    return;
-  }
 
   var HOLD = 900;   // ms que queda visible cada logo
   var STEP = 600;   // duración de la transición de entrada
