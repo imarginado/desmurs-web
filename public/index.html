@@ -58,18 +58,23 @@
 (function () {
   document.documentElement.classList.add('js');
   var logos = Array.prototype.slice.call(document.querySelectorAll('.logo'));
+  var CICLO = 10000;  // ms: la secuencia vuelve a empezar cada 10 segundos
+  var PASO = 1500;    // ms que dura cada logo antes de pasar al siguiente
+  var ultimo = logos.length - 1;
+  var actual = -1;
 
-  var HOLD = 900;   // ms que queda visible cada logo
-  var STEP = 600;   // duración de la transición de entrada
-  var t = 300;
+  function siguiente() {
+    var antes = logos[actual];
+    actual = (actual + 1) % logos.length;
+    if (antes) {
+      antes.classList.replace('is-on', 'is-off');
+      setTimeout(function () { antes.classList.remove('is-off'); }, 700);  // queda listo para la próxima vuelta
+    }
+    logos[actual].classList.add('is-on');
+    setTimeout(siguiente, actual === ultimo ? CICLO - PASO * ultimo : PASO);
+  }
 
-  logos.forEach(function (el, i) {
-    setTimeout(function () {
-      if (i > 0) logos[i - 1].classList.replace('is-on', 'is-off');
-      el.classList.add('is-on');
-    }, t);
-    t += HOLD + STEP;
-  });
+  setTimeout(siguiente, 300);
 })();
 </script>
 </body>
